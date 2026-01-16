@@ -393,6 +393,18 @@
             cursor: pointer;
             margin-top: 20px;
         }
+
+        /* --- Success Message --- */
+        .netlify-confirmation-message {
+            display: none; /* Tersembunyi secara default */
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 20px;
+        }
         
         /* --- Contact & Footer --- */
         .contact-info {
@@ -619,9 +631,16 @@
         <section id="pesan">
             <div class="container">
                 <h2>Formulir Pemesanan</h2>
-                <!-- FORM SUDAH DITAMBAHKAN ATRIBUT UNTUK NETLIFY FORMS -->
+                <!-- 
+                    FORM YANG SUDAH DIOPTIMALKAN UNTUK NETLIFY FORMS
+                    - data-netlify="true" : Mengaktifkan fitur form
+                    - name="booking" : Memberi nama unik pada form
+                    - method="POST" : Metode pengiriman yang disarankan
+                    - input type="hidden" : Cadangan untuk memastikan form terdeteksi
+                -->
                 <form class="booking-form" id="bookingForm" data-netlify="true" name="booking" method="POST">
                     <input type="hidden" name="form-name" value="booking">
+                    
                     <div class="form-group">
                         <label for="nama">Nama Lengkap / Institusi</label>
                         <input type="text" id="nama" name="nama" required>
@@ -679,6 +698,12 @@
                     </div>
                     <button type="submit" class="btn submit-btn">Kirim Formulir Pemesanan</button>
                 </form>
+
+                <!-- Pesan sukses yang akan muncul setelah form dikirim -->
+                <div class="netlify-confirmation-message" id="confirmation-message">
+                    <h3>Terima Kasih!</h3>
+                    <p>Formulir pemesanan Anda telah berhasil kami terima. Kami akan segera menghubungi Anda untuk konfirmasi lebih lanjut.</p>
+                </div>
             </div>
         </section>
 
@@ -700,39 +725,4 @@
                     <div class="contact-item">
                         <i class="fab fa-whatsapp"></i>
                         <h3>WhatsApp</h3>
-                        <a href="https://wa.me/628119892413" target="_blank">0811-9892-413</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- =================== FOOTER =================== -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Yayasan Musik Jakarta. Hak Cipta Dilindungi.</p>
-        </div>
-    </footer>
-
-    <script>
-        // --- Simple Header Scroll Effect ---
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('.header');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-
-        // --- Form Submission Handler for Netlify ---
-        // Script JavaScript sebelumnya tidak lagi diperlukan karena Netlify akan menangani submit.
-        // Netlify akan menampilkan halaman suksesnya sendiri setelah form dikirim.
-        // Anda bisa menambahkan redirect dengan input tersembunyi jika mau:
-        // <input type="hidden" name="success-page" value="/terima-kasih" />
-        // Tapi untuk saat ini, cara default sudah cukup.
-
-    </script>
-
-</body>
-</html>
+                        <a href
