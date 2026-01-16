@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditorium YMJ BSD - Sewa Tempat Acara Profesional di Tangerang</title>
+    <meta name="description" content="Sewa Auditorium YMJ BSD untuk konser mini, seminar, workshop, dan meeting. Kapasitas 150 orang, desain modern, fasilitas lengkap. Pesan sekarang!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- General Styles & Variables --- */
+        :root {
+            --primary-color: #003f7f;
+            --secondary-color: #f0f4f8;
+            --accent-color: #ffc107;
+            --text-color: #333;
+            --light-text-color: #666;
+            --border-color: #e0e0e0;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--secondary-color);
+        }
+
+        /* --- Header & Navigation --- */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 10px 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0, 63, 127, 0.7), rgba(0, 63, 127, 0.7)), url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px; /* Offset for fixed header */
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-family: var(--font-heading);
+        }
+
+        .btn:hover {
+            background-color: #e0a800;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- Description Section --- */
+        .description-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--light-text-color);
+        }
+        
+        .highlight-box {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 2rem;
+            font-style: italic;
+        }
+
+        /* --- Features / Specs Section --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-item i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-item h3 {
+            font-size: 1.2rem;
+        }
+
+        /* --- Facilities Section --- */
+        .facilities-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .facility-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .facility-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .facility-card.free h3 { color: #28a745; }
+        .facility-card.paid h3 { color: #dc3545; }
+
+        .facility-list {
+            list-style: none;
+        }
+
+        .facility-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .facility-list li:last-child {
+            border-bottom: none;
+        }
+        .facility-list li i {
+            color: var(--primary-color);
+        }
+
+        /* --- Pricing Section --- */
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .pricing-table th, .pricing-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pricing-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-family: var(--font-heading);
+        }
+
+        .pricing-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .pricing-note {
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* --- Operating Hours --- */
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+
+        .hours-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .hours-item .day { font-weight: 600; color: var(--primary-color); }
+        .hours-item .time { color: var(--light-text-color); }
+        .hours-item.closed .time { color: #dc3545; font-weight: 600; }
+
+        /* --- Rules Section --- */
+        .rules-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .rules-block {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .rules-block h3 {
+            margin-bottom: 1rem;
+        }
+        .rules-block ul {
+            list-style-position: inside;
+            padding-left: 10px;
+        }
+        .rules-block li {
+            margin-bottom: 10px;
+        }
+
+        /* --- Booking Form Section --- */
+        .booking-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        /* --- Contact & Footer --- */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .contact-item i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .contact-item a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            color: var(--primary-color);
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* For simplicity, hiding nav on mobile. A hamburger menu would be better. */
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .facilities-container {
+                grid-template-columns: 1fr;
+            }
+            .pricing-table {
+                font-size: 0.9rem;
+            }
+            .pricing-table th, .pricing-table td {
+                padding: 10px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- =================== HEADER & NAVIGATION =================== -->
+    <header class="header" id="header">
+        <nav>
+            <div class="container">
+                <a href="#" class="logo">Auditorium YMJ BSD</a>
+                <ul class="nav-links">
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#fasilitas">Fasilitas</a></li>
+                    <li><a href="#harga">Harga</a></li>
+                    <li><a href="#peraturan">Peraturan</a></li>
+                    <li><a href="#pesan">Pesan Sekarang</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- =================== HERO SECTION =================== -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Auditorium Yayasan Musik Jakarta</h1>
+                <p>Ruang acara modern dan minimalis di BSD City, sempurna untuk konser mini, seminar, workshop, dan pertemuan profesional Anda.</p>
+                <a href="#pesan" class="btn">Sewa Auditorium Sekarang</a>
+            </div>
+        </section>
+
+        <!-- =================== DESCRIPTION SECTION =================== -->
+        <section id="tentang">
+            <div class="container">
+                <h2>Tentang Auditorium Kami</h2>
+                <div class="description-content">
+                    <p>Auditorium ini dirancang dengan desain modern dan minimalis, memberikan kesan profesional namun tetap nyaman dan dilengkapi juga dengan ruangan backstage. Dengan kapasitas hingga 150 orang, ruangan ini menggunakan kursi tanpa cover yang tersusun rapi dalam teater (tidak fleksibel untuk layout lain), memastikan setiap peserta memiliki pandangan jelas ke panggung atau area presentasi.</p>
+                    <div class="highlight-box">
+                        <strong>Lokasi:</strong> Gedung Yayasan Musik Jakarta, Kawasan BSD, Tangerang Selatan, Banten, Lantai 4.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== SPECS SECTION =================== -->
+        <section id="spek">
+            <div class="container">
+                <h2>Ukuran & Kapasitas</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-ruler-combined"></i>
+                        <h3>Ukuran Ruangan</h3>
+                        <p>200 m<sup>2</sup></p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <h3>Kapasitas</h3>
+                        <p>150 Orang (Layout Theater)</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-door-open"></i>
+                        <h3>Layout</h3>
+                        <p>Tetap (Tidak Fleksibel)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== FACILITIES SECTION =================== -->
+        <section id="fasilitas">
+            <div class="container">
+                <h2>Fasilitas</h2>
+                <div class="facilities-container">
+                    <div class="facility-card free">
+                        <h3><i class="fas fa-gift"></i> Fasilitas Gratis (Termasuk)</h3>
+                        <ul class="facility-list">
+                            <li><i class="fas fa-check-circle"></i> Panggung (20 m<sup>2</sup>)</li>
+                            <li><i class="fas fa-check-circle"></i> AC</li>
+                            <li><i class="fas fa-check-circle"></i> Kursi Theater</li>
+                            <li><i class="fas fa-check-circle"></i> Backstage (Ruang ganti, dll)</li>
+                        </ul>
+                    </div>
+                    <div class="facility-card paid">
+                        <h3><i class="fas fa-plus-square"></i> Fasilitas Berbayar</h3>
+                        <ul class="facility-list">
+                            <li><i class="fas fa-microphone"></i> Paket Multimedia <span>Rp. 2.000.000 /hari</span></li>
+                            <li style="font-size: 0.9rem; color: var(--light-text-color); padding-left: 25px;">(Sound system, 2 mic, projector, Piano)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== PRICING SECTION =================== -->
+        <section id="harga">
+            <div class="container">
+                <h2>Harga Sewa</h2>
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th>Jenis Sewa</th>
+                            <th>2 Jam Pertama</th>
+                            <th>Jam Berikutnya</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Auditorium (Weekday)</strong></td>
+                            <td>Rp. 2.000.000</td>
+                            <td>Rp. 1.000.000 / jam</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Auditorium (Weekend)</strong></td>
+                            <td>Rp. 2.500.000</td>
+                            <td>Rp. 1.000.000 / jam</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Area Depan Auditorium</strong></td>
+                            <td>Rp. 1.000.000 / 4 jam</td>
+                            <td>Rp. 500.000 / jam</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="pricing-note">Catatan: Minimal sewa adalah 4 jam. Harga sudah termasuk Backstage.</p>
+            </div>
+        </section>
+        
+        <!-- =================== OPERATING HOURS SECTION =================== -->
+        <section id="jam-operasional">
+            <div class="container">
+                <h2>Jam Operasional</h2>
+                <div class="hours-grid">
+                    <div class="hours-item"><div class="day">Senin</div><div class="time">08:00 - 20:00</div></div>
+                    <div class="hours-item"><div class="day">Selasa</div><div class="time">08:00 - 20:00</div></div>
+                    <div class="hours-item"><div class="day">Rabu</div><div class="time">08:00 - 20:00</div></div>
+                    <div class="hours-item"><div class="day">Kamis</div><div class="time">08:00 - 20:00</div></div>
+                    <div class="hours-item"><div class="day">Jumat</div><div class="time">08:00 - 20:00</div></div>
+                    <div class="hours-item"><div class="day">Sabtu</div><div class="time">08:00 - 20:00</div></div>
+                    <div class="hours-item closed"><div class="day">Minggu</div><div class="time">TUTUP</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== RULES SECTION =================== -->
+        <section id="peraturan">
+            <div class="container">
+                <h2>Peraturan & Ketentuan</h2>
+                <div class="rules-container">
+                    <div class="rules-block">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Peraturan Pemakaian Ruangan</h3>
+                        <ul>
+                            <li>Dilarang membawa projector dari luar.</li>
+                            <li>Dilarang merokok di dalam ruangan.</li>
+                            <li>Dilarang membawa makanan dan minuman ke dalam ruangan.</li>
+                        </ul>
+                    </div>
+                    <div class="rules-block">
+                        <h3><i class="fas fa-clipboard-list"></i> Peraturan Umum Persewaan</h3>
+                        <ul>
+                            <li><strong>Pemesanan:</strong> Minimal 7 hari sebelum tanggal penggunaan.</li>
+                            <li><strong>Pembayaran:</strong> Paling lambat 3 hari sebelum penggunaan.</li>
+                            <li><strong>Deposit:</strong> Rp. 500.000 (wajib, dikembalikan jika ruangan bersih & tidak rusak).</li>
+                            <li><strong>Pembatalan:</strong> >3 hari sebelum acara (biaya admin 10%). <3 hari sebelum acara (dapat kehilangan seluruh biaya sewa & deposit).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== BOOKING FORM SECTION =================== -->
+        <section id="pesan">
+            <div class="container">
+                <h2>Formulir Pemesanan</h2>
+                <!-- FORM SUDAH DITAMBAHKAN ATRIBUT UNTUK NETLIFY FORMS -->
+                <form class="booking-form" id="bookingForm" data-netlify="true" name="booking" method="POST">
+                    <input type="hidden" name="form-name" value="booking">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap / Institusi</label>
+                        <input type="text" id="nama" name="nama" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="penanggung-jawab">Nama Penanggung Jawab</label>
+                        <input type="text" id="penanggung-jawab" name="penanggung_jawab" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telepon">No. Telepon / HP</label>
+                        <input type="tel" id="telepon" name="telepon" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nama-acara">Nama Acara</label>
+                        <input type="text" id="nama-acara" name="nama_acara" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jenis-acara">Jenis Acara</label>
+                        <select id="jenis-acara" name="jenis_acara" required>
+                            <option value="">-- Pilih Jenis Acara --</option>
+                            <option value="Mini Concert">Mini Concert</option>
+                            <option value="Recital Music">Recital Music</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Seminar">Seminar</option>
+                            <option value="Internal Meeting">Internal Meeting Perusahaan</option>
+                            <option value="Presentasi">Presentasi</option>
+                            <option value="Ulang Tahun">Acara Ulang Tahun</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Pelaksanaan</label>
+                        <input type="date" id="tanggal" name="tanggal" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fasilitas Tambahan</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="multimedia" name="fasilitas_tambahan" value="Paket Multimedia">
+                                <label for="multimedia">Paket Multimedia (+Rp 2.000.000/hari)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="area-depan" name="fasilitas_tambahan" value="Area Depan">
+                                <label for="area-depan">Area Depan Auditorium</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pesan">Pesan Tambahan (Opsional)</label>
+                        <textarea id="pesan" name="pesan_tambahan"></textarea>
+                    </div>
+                    <button type="submit" class="btn submit-btn">Kirim Formulir Pemesanan</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =================== CONTACT SECTION =================== -->
+        <section id="kontak">
+            <div class="container">
+                <h2>Kontak Kami</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Alamat</h3>
+                        <p>Jl. Letnan Sutopo KAv.IIIA No.10, BSD City, Tangerang 15322</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h3>Telepon</h3>
+                        <a href="tel:+62215389149">(021) 5389149</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>WhatsApp</h3>
+                        <a href="https://wa.me/628119892413" target="_blank">0811-9892-413</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================== FOOTER =================== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Yayasan Musik Jakarta. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Simple Header Scroll Effect ---
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // --- Form Submission Handler for Netlify ---
+        // Script JavaScript sebelumnya tidak lagi diperlukan karena Netlify akan menangani submit.
+        // Netlify akan menampilkan halaman suksesnya sendiri setelah form dikirim.
+        // Anda bisa menambahkan redirect dengan input tersembunyi jika mau:
+        // <input type="hidden" name="success-page" value="/terima-kasih" />
+        // Tapi untuk saat ini, cara default sudah cukup.
+
+    </script>
+
+</body>
+</html>
